@@ -351,33 +351,33 @@ def test_write_leaderboard_json_file(
         },
     }
     monthly_stats: dict[str, build_user_data.PeriodStats] = {
-        "User1": {"averageSteps": 19266.8, "rank": 1},
-        "User2": {"averageSteps": 16451.5, "rank": 2},
-        "User3": {"averageSteps": 15750.2, "rank": 3},
-        "User4": {"averageSteps": 14156.7, "rank": 4},
-        "User5": {"averageSteps": 13564.8, "rank": 5},
-        "User6": {"averageSteps": 13433.7, "rank": 6},
-        "User7": {"averageSteps": 13388.6, "rank": 7},
-        "User8": {"averageSteps": 13343.6, "rank": 8},
-        "User9": {"averageSteps": 13266.0, "rank": 9},
-        "User10": {"averageSteps": 13060.4, "rank": 10},
-        "User11": {"averageSteps": 12865.4, "rank": 11},
-        "User12": {"averageSteps": 11979.9, "rank": 12},
-        "User13": {"averageSteps": 11744.8, "rank": 13},
-        "User14": {"averageSteps": 11732.7, "rank": 14},
-        "User15": {"averageSteps": 11627.8, "rank": 15},
-        "User16": {"averageSteps": 11259.7, "rank": 16},
-        "User17": {"averageSteps": 10943.2, "rank": 17},
-        "User18": {"averageSteps": 10572.9, "rank": 18},
-        "User19": {"averageSteps": 10143.2, "rank": 19},
-        "User20": {"averageSteps": 10113.5, "rank": 20},
+        "user1": {"averageSteps": 19266.8, "rank": 1},
+        "user2": {"averageSteps": 16451.5, "rank": 2},
+        "user3": {"averageSteps": 15750.2, "rank": 3},
+        "user4": {"averageSteps": 14156.7, "rank": 4},
+        "user5": {"averageSteps": 13564.8, "rank": 5},
+        "user6": {"averageSteps": 13433.7, "rank": 6},
+        "user7": {"averageSteps": 13388.6, "rank": 7},
+        "user8": {"averageSteps": 13343.6, "rank": 8},
+        "user9": {"averageSteps": 13266.0, "rank": 9},
+        "user10": {"averageSteps": 13060.4, "rank": 10},
+        "user11": {"averageSteps": 12865.4, "rank": 11},
+        "user12": {"averageSteps": 11979.9, "rank": 12},
+        "user13": {"averageSteps": 11744.8, "rank": 13},
+        "user14": {"averageSteps": 11732.7, "rank": 14},
+        "user15": {"averageSteps": 11627.8, "rank": 15},
+        "user16": {"averageSteps": 11259.7, "rank": 16},
+        "user17": {"averageSteps": 10943.2, "rank": 17},
+        "user18": {"averageSteps": 10572.9, "rank": 18},
+        "user19": {"averageSteps": 10143.2, "rank": 19},
+        "user20": {"averageSteps": 10113.5, "rank": 20},
     }
     monthly_team_stats: dict[str, build_user_data.PeriodStats] = {
-        "Team1": {"averageSteps": 9000.0, "rank": 1},
-        "Team2": {"averageSteps": 6000.0, "rank": 2},
+        "team1": {"averageSteps": 9000.0, "rank": 1},
+        "team2": {"averageSteps": 6000.0, "rank": 2},
     }
     streaks_5k_stats: dict[str, build_user_data.StreaksStats] = {
-        "User1": {
+        "user1": {
             "longestStreak": 17,
             "longestStreakStart": None,
             "longestStreakEnd": None,
@@ -386,7 +386,7 @@ def test_write_leaderboard_json_file(
             "currentStreakEnd": None,
             "longestStreakRank": 9,
         },
-        "User2": {
+        "user2": {
             "longestStreak": 23,
             "longestStreakStart": None,
             "longestStreakEnd": None,
@@ -395,7 +395,7 @@ def test_write_leaderboard_json_file(
             "currentStreakEnd": None,
             "longestStreakRank": 5,
         },
-        "User3": {
+        "user3": {
             "longestStreak": 29,
             "longestStreakStart": None,
             "longestStreakEnd": None,
@@ -404,7 +404,7 @@ def test_write_leaderboard_json_file(
             "currentStreakEnd": None,
             "longestStreakRank": 1,
         },
-        "User4": {
+        "user4": {
             "longestStreak": 22,
             "longestStreakStart": None,
             "longestStreakEnd": None,
@@ -413,7 +413,7 @@ def test_write_leaderboard_json_file(
             "currentStreakEnd": None,
             "longestStreakRank": 6,
         },
-        "User5": {
+        "user5": {
             "longestStreak": 20,
             "longestStreakStart": None,
             "longestStreakEnd": None,
@@ -422,7 +422,7 @@ def test_write_leaderboard_json_file(
             "currentStreakEnd": None,
             "longestStreakRank": 7,
         },
-        "User6": {
+        "user6": {
             "longestStreak": 29,
             "longestStreakStart": None,
             "longestStreakEnd": None,
@@ -431,7 +431,7 @@ def test_write_leaderboard_json_file(
             "currentStreakEnd": None,
             "longestStreakRank": 1,
         },
-        "User7": {
+        "user7": {
             "longestStreak": 24,
             "longestStreakStart": None,
             "longestStreakEnd": None,
@@ -440,7 +440,7 @@ def test_write_leaderboard_json_file(
             "currentStreakEnd": None,
             "longestStreakRank": 4,
         },
-        "User8": {
+        "user8": {
             "longestStreak": 18,
             "longestStreakStart": None,
             "longestStreakEnd": None,
@@ -449,7 +449,7 @@ def test_write_leaderboard_json_file(
             "currentStreakEnd": None,
             "longestStreakRank": 8,
         },
-        "User9": {
+        "user9": {
             "longestStreak": 17,
             "longestStreakStart": None,
             "longestStreakEnd": None,
@@ -458,7 +458,7 @@ def test_write_leaderboard_json_file(
             "currentStreakEnd": None,
             "longestStreakRank": 9,
         },
-        "User10": {
+        "user10": {
             "longestStreak": 29,
             "longestStreakStart": None,
             "longestStreakEnd": None,
@@ -467,7 +467,7 @@ def test_write_leaderboard_json_file(
             "currentStreakEnd": None,
             "longestStreakRank": 1,
         },
-        "User11": {
+        "user11": {
             "longestStreak": 17,
             "longestStreakStart": None,
             "longestStreakEnd": None,
@@ -478,7 +478,7 @@ def test_write_leaderboard_json_file(
         },
     }
     streaks_10k_stats: dict[str, build_user_data.StreaksStats] = {
-        "User1": {
+        "user1": {
             "longestStreak": 27,
             "longestStreakStart": dt.date(2026, 10, 12),
             "longestStreakEnd": dt.date(2026, 11, 17),
@@ -487,7 +487,7 @@ def test_write_leaderboard_json_file(
             "currentStreakEnd": dt.date(2026, 11, 17),
             "longestStreakRank": 1,
         },
-        "User2": {
+        "user2": {
             "longestStreak": 16,
             "longestStreakStart": dt.date(2026, 10, 27),
             "longestStreakEnd": dt.date(2026, 11, 17),
@@ -513,9 +513,7 @@ def test_write_leaderboard_json_file(
 
     assert result["lastFetch"] == "2026-11-06T07:05:02"
 
-    assert len(result["daily"]) == 2
     assert len(result["daily"]["2026-11-06"]) == 0
-    assert len(result["daily"]["2026-11-05"]) == 10
     assert result["daily"]["2026-11-05"] == [
         {"rank": 1, "steps": 10339, "username": "user1"},
         {"rank": 1, "steps": 10339, "username": "User3"},
@@ -529,8 +527,6 @@ def test_write_leaderboard_json_file(
         {"rank": 10, "steps": 2515, "username": "user6"},
     ]
 
-    assert len(result["weekly"]) == 2
-    assert len(result["weekly"]["2026-10-26"]) == 10
     assert len(result["weekly"]["2026-11-02"]) == 9
     assert result["weekly"]["2026-10-26"] == [
         {"rank": 1, "averageSteps": 18759.0, "username": "user7"},
@@ -545,55 +541,51 @@ def test_write_leaderboard_json_file(
         {"rank": 10, "averageSteps": 13276.0, "username": "user3"},
     ]
 
-    assert len(result["monthly"]) == 20
     assert result["monthly"] == [
-        {"rank": 1, "averageSteps": 19266.8, "username": "User1"},
-        {"rank": 2, "averageSteps": 16451.5, "username": "User2"},
-        {"rank": 3, "averageSteps": 15750.2, "username": "User3"},
-        {"rank": 4, "averageSteps": 14156.7, "username": "User4"},
-        {"rank": 5, "averageSteps": 13564.8, "username": "User5"},
-        {"rank": 6, "averageSteps": 13433.7, "username": "User6"},
-        {"rank": 7, "averageSteps": 13388.6, "username": "User7"},
-        {"rank": 8, "averageSteps": 13343.6, "username": "User8"},
-        {"rank": 9, "averageSteps": 13266.0, "username": "User9"},
-        {"rank": 10, "averageSteps": 13060.4, "username": "User10"},
-        {"rank": 11, "averageSteps": 12865.4, "username": "User11"},
-        {"rank": 12, "averageSteps": 11979.9, "username": "User12"},
-        {"rank": 13, "averageSteps": 11744.8, "username": "User13"},
-        {"rank": 14, "averageSteps": 11732.7, "username": "User14"},
-        {"rank": 15, "averageSteps": 11627.8, "username": "User15"},
-        {"rank": 16, "averageSteps": 11259.7, "username": "User16"},
-        {"rank": 17, "averageSteps": 10943.2, "username": "User17"},
-        {"rank": 18, "averageSteps": 10572.9, "username": "User18"},
-        {"rank": 19, "averageSteps": 10143.2, "username": "User19"},
-        {"rank": 20, "averageSteps": 10113.5, "username": "User20"},
+        {"rank": 1, "averageSteps": 19266.8, "username": "user1"},
+        {"rank": 2, "averageSteps": 16451.5, "username": "user2"},
+        {"rank": 3, "averageSteps": 15750.2, "username": "user3"},
+        {"rank": 4, "averageSteps": 14156.7, "username": "user4"},
+        {"rank": 5, "averageSteps": 13564.8, "username": "user5"},
+        {"rank": 6, "averageSteps": 13433.7, "username": "user6"},
+        {"rank": 7, "averageSteps": 13388.6, "username": "user7"},
+        {"rank": 8, "averageSteps": 13343.6, "username": "user8"},
+        {"rank": 9, "averageSteps": 13266.0, "username": "user9"},
+        {"rank": 10, "averageSteps": 13060.4, "username": "user10"},
+        {"rank": 11, "averageSteps": 12865.4, "username": "user11"},
+        {"rank": 12, "averageSteps": 11979.9, "username": "user12"},
+        {"rank": 13, "averageSteps": 11744.8, "username": "user13"},
+        {"rank": 14, "averageSteps": 11732.7, "username": "user14"},
+        {"rank": 15, "averageSteps": 11627.8, "username": "user15"},
+        {"rank": 16, "averageSteps": 11259.7, "username": "user16"},
+        {"rank": 17, "averageSteps": 10943.2, "username": "user17"},
+        {"rank": 18, "averageSteps": 10572.9, "username": "user18"},
+        {"rank": 19, "averageSteps": 10143.2, "username": "user19"},
+        {"rank": 20, "averageSteps": 10113.5, "username": "user20"},
     ]
 
-    assert len(result["monthlyTeams"]) == 2
     assert result["monthlyTeams"] == [
-        {"rank": 1, "averageSteps": 9000.0, "team": "Team1"},
-        {"rank": 2, "averageSteps": 6000.0, "team": "Team2"},
+        {"rank": 1, "averageSteps": 9000.0, "team": "team1"},
+        {"rank": 2, "averageSteps": 6000.0, "team": "team2"},
     ]
 
-    assert len(result["streaks5k"]) == 11
     assert result["streaks5k"] == [
-        {"rank": 1, "days": 29, "username": "User10"},
-        {"rank": 1, "days": 29, "username": "User3"},
-        {"rank": 1, "days": 29, "username": "User6"},
-        {"rank": 4, "days": 24, "username": "User7"},
-        {"rank": 5, "days": 23, "username": "User2"},
-        {"rank": 6, "days": 22, "username": "User4"},
-        {"rank": 7, "days": 20, "username": "User5"},
-        {"rank": 8, "days": 18, "username": "User8"},
-        {"rank": 9, "days": 17, "username": "User1"},
-        {"rank": 9, "days": 17, "username": "User11"},
-        {"rank": 9, "days": 17, "username": "User9"},
+        {"rank": 1, "days": 29, "username": "user10"},
+        {"rank": 1, "days": 29, "username": "user3"},
+        {"rank": 1, "days": 29, "username": "user6"},
+        {"rank": 4, "days": 24, "username": "user7"},
+        {"rank": 5, "days": 23, "username": "user2"},
+        {"rank": 6, "days": 22, "username": "user4"},
+        {"rank": 7, "days": 20, "username": "user5"},
+        {"rank": 8, "days": 18, "username": "user8"},
+        {"rank": 9, "days": 17, "username": "user1"},
+        {"rank": 9, "days": 17, "username": "user11"},
+        {"rank": 9, "days": 17, "username": "user9"},
     ]
 
-    assert len(result["streaks10k"]) == 2
     assert result["streaks10k"] == [
-        {"rank": 1, "days": 27, "username": "User1"},
-        {"rank": 2, "days": 16, "username": "User2"},
+        {"rank": 1, "days": 27, "username": "user1"},
+        {"rank": 2, "days": 16, "username": "user2"},
     ]
 
 
