@@ -12,7 +12,7 @@
     "type-check": "vue-tsc --build",
     "type-check:e2e": "tsc --project tests/e2e/tsconfig.json",
     "lint": "eslint . --fix",
-    "format": "prettier --config git-hooks/config/.prettierrc.json --write src/"
+    "format": "prettier --config git-hooks/config/.prettierrc.json --write src/ tests/e2e/"
   },
   "dependencies": {
     "@lucide/vue": "^1.62.0",
