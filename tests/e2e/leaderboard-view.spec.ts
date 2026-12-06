@@ -98,6 +98,8 @@ test('switches between daily and weekly leaderboards', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Weekly' })).toBeVisible()
   await expect(page.getByText('19 Oct - 25 Oct')).toBeVisible()
   await expect(page.getByText('steps/day')).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Previous' })).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'Next' })).toHaveCount(0)
   await expect(records).toHaveCount(2)
   await expect(firstRecord).toContainText('WeekUser')
   await expect(firstRecord).toContainText('17,026')
@@ -106,6 +108,56 @@ test('switches between daily and weekly leaderboards', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Daily' })).toBeVisible()
   await expect(records).toHaveCount(1)
   await expect(firstRecord).toContainText('User1')
+})
+
+test('navigates between available weekly leaderboards', async ({ page }) => {
+  const leaderboardData = createLeaderboardData({
+    weekly: {
+      '2026-10-12': [
+        { averageSteps: 15756.3, rank: 1, username: 'User1' },
+        { averageSteps: 15256.6, rank: 2, username: 'User3' },
+      ],
+      '2026-10-19': [],
+      '2026-10-26': [
+        { averageSteps: 17026.8, rank: 1, username: 'WeekUser' },
+        { averageSteps: 15759.0, rank: 2, username: 'User3' },
+        { averageSteps: 15136.3, rank: 3, username: 'User1' },
+      ],
+    },
+  })
+  await page.route('**/leaderboard.json', (route) =>
+    route.fulfill({ json: leaderboardData }),
+  )
+  await page.goto('/#/leaderboard')
+
+  const records = page.getByTestId('leaderboard').locator(':scope > div')
+  const firstRecord = records.first()
+
+  await page.getByRole('tab', { name: 'Weekly' }).click()
+  await expect(page.getByRole('heading', { name: 'Weekly' })).toBeVisible()
+  await expect(page.getByText('26 Oct - 1 Nov')).toBeVisible()
+  await expect(page.getByText('steps/day')).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Previous' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Next' })).toHaveCount(0)
+  await expect(records).toHaveCount(3)
+  await expect(firstRecord).toContainText('WeekUser')
+  await expect(firstRecord).toContainText('17,026')
+
+  await page.getByRole('button', { name: 'Previous' }).click()
+  await expect(page.getByText('12 Oct - 18 Oct')).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Previous' })).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'Next' })).toBeVisible()
+  await expect(records).toHaveCount(2)
+  await expect(firstRecord).toContainText('User1')
+  await expect(firstRecord).toContainText('15,756')
+
+  await page.getByRole('button', { name: 'Next' }).click()
+  await expect(page.getByText('26 Oct - 1 Nov')).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Previous' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Next' })).toHaveCount(0)
+  await expect(records).toHaveCount(3)
+  await expect(firstRecord).toContainText('WeekUser')
+  await expect(firstRecord).toContainText('17,026')
 })
 
 test('displays the November leaderboard', async ({ page }) => {

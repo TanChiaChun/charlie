@@ -144,12 +144,70 @@ describe('LeaderboardView', () => {
     expect(text).toContain('19 Oct - 25 Oct')
     expect(text).toContain('steps/day')
 
+    const buttons = wrapper.findAll('button')
+    expect(buttons.find((button) => button.text() === 'Previous')).toBeDefined()
+    expect(buttons.find((button) => button.text() === 'Next')).toBeUndefined()
+
     const leaderboardItems = wrapper.findAllComponents(LeaderboardItem)
     expect(leaderboardItems).toHaveLength(3)
 
     const firstLeaderboardItemText = leaderboardItems[0]?.text()
     expect(firstLeaderboardItemText).toContain('WeekUser')
     expect(firstLeaderboardItemText).toContain('17,026')
+  })
+
+  test('navigates between available weekly leaderboard', async () => {
+    const mockLeaderboardData = createLeaderboardData({
+      weekly: {
+        '2026-10-12': [
+          { averageSteps: 15756.3, rank: 1, username: 'User1' },
+          { averageSteps: 15256.6, rank: 2, username: 'User3' },
+        ],
+        '2026-10-19': [],
+        '2026-10-26': [
+          { averageSteps: 17026.8, rank: 1, username: 'WeekUser' },
+          { averageSteps: 15759.0, rank: 2, username: 'User3' },
+          { averageSteps: 15136.3, rank: 3, username: 'User1' },
+        ],
+      },
+    })
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValue({ json: async () => mockLeaderboardData, ok: true })
+    vi.stubGlobal('fetch', fetchMock)
+
+    const wrapper = mount(LeaderboardView)
+    await flushPromises()
+
+    await wrapper.get('button[role="tab"]:nth-child(2)').trigger('mousedown')
+
+    expect(wrapper.text()).toContain('26 Oct - 1 Nov')
+    let buttons = wrapper.findAll('button')
+    expect(buttons.find((button) => button.text() === 'Previous')).toBeDefined()
+    expect(buttons.find((button) => button.text() === 'Next')).toBeUndefined()
+    let leaderboardItems = wrapper.findAllComponents(LeaderboardItem)
+    expect(leaderboardItems).toHaveLength(3)
+    let firstLeaderboardItemText = leaderboardItems[0]?.text()
+    expect(firstLeaderboardItemText).toContain('WeekUser')
+    expect(firstLeaderboardItemText).toContain('17,026')
+
+    await buttons
+      .find((button) => button.text() === 'Previous')!
+      .trigger('click')
+    expect(wrapper.text()).toContain('12 Oct - 18 Oct')
+    buttons = wrapper.findAll('button')
+    expect(
+      buttons.find((button) => button.text() === 'Previous'),
+    ).toBeUndefined()
+    expect(buttons.find((button) => button.text() === 'Next')).toBeDefined()
+    leaderboardItems = wrapper.findAllComponents(LeaderboardItem)
+    expect(leaderboardItems).toHaveLength(2)
+    firstLeaderboardItemText = leaderboardItems[0]?.text()
+    expect(firstLeaderboardItemText).toContain('User1')
+    expect(firstLeaderboardItemText).toContain('15,756')
+
+    await buttons.find((button) => button.text() === 'Next')!.trigger('click')
+    expect(wrapper.text()).toContain('26 Oct - 1 Nov')
   })
 
   test('displays the November leaderboard', async () => {
