@@ -1,26 +1,11 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 
-import type {
-  DailyLeaderboardRecord,
-  PeriodLeaderboardRecord,
-  StreakLeaderboardRecord,
-  TeamLeaderboardRecord,
-} from '@/types/leaderboard'
+import type { LeaderboardData } from '@/types/leaderboard'
 
 import LeaderboardItem from '@/components/LeaderboardItem.vue'
 import PageHeader from '@/components/PageHeader.vue'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
-
-interface LeaderboardData {
-  daily: Record<string, DailyLeaderboardRecord[]>
-  lastFetch: string
-  monthly: PeriodLeaderboardRecord[]
-  monthlyTeams: TeamLeaderboardRecord[]
-  streaks10k: StreakLeaderboardRecord[]
-  streaks5k: StreakLeaderboardRecord[]
-  weekly: Record<string, PeriodLeaderboardRecord[]>
-}
 
 const periodTitles = {
   daily: 'Daily',

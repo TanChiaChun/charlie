@@ -1,6 +1,8 @@
 import { expect, test } from '@playwright/test'
 
-const userData = {
+import type { UserData } from '@/types/user.ts'
+
+const userData: UserData = {
   dailySteps: { '10/31': 8326, '11/01': 13668 },
   lastFetch: '2026-11-01T23:05:02',
   stats: {

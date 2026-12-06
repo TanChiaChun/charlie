@@ -1,9 +1,26 @@
 import { expect, test } from '@playwright/test'
 
+import type { LeaderboardData } from '@/types/leaderboard.ts'
+
+const createLeaderboardData = (
+  overrides: Partial<LeaderboardData>,
+): LeaderboardData => ({
+  daily: { '2026-11-10': [{ rank: 1, steps: 2883, username: 'User1' }] },
+  lastFetch: '2026-11-10T02:05:02',
+  monthly: [{ averageSteps: 19266.8, rank: 1, username: 'NovUser' }],
+  monthlyTeams: [{ averageSteps: 8000.0, rank: 1, team: 'Team1' }],
+  streaks10k: [{ days: 19, rank: 1, username: 'User2' }],
+  streaks5k: [{ days: 29, rank: 1, username: 'User2' }],
+  weekly: {
+    '2026-10-12': [{ averageSteps: 15756.3, rank: 1, username: 'User1' }],
+  },
+  ...overrides,
+})
+
 test('displays the latest available daily leaderboard', async ({ page }) => {
-  const leaderboardData = {
+  const leaderboardData = createLeaderboardData({
     daily: {
-      '2026-11-05': [
+      '2026-11-09': [
         { rank: 1, steps: 30000, username: 'User9' },
         { rank: 2, steps: 29636, username: 'User10' },
         { rank: 3, steps: 21120, username: 'User8' },
@@ -15,17 +32,9 @@ test('displays the latest available daily leaderboard', async ({ page }) => {
         { rank: 9, steps: 16495, username: 'User2' },
         { rank: 10, steps: 15000, username: 'User1' },
       ],
-      '2026-11-06': [],
+      '2026-11-10': [],
     },
-    lastFetch: '2026-11-06T20:05:02',
-    monthly: [{ averageSteps: 19266.8, rank: 1, username: 'NovUser' }],
-    monthlyTeams: [{ averageSteps: 8000.0, rank: 1, team: 'Team1' }],
-    streaks10k: [{ days: 19, rank: 1, username: 'User2' }],
-    streaks5k: [{ days: 29, rank: 1, username: 'User2' }],
-    weekly: {
-      '2026-10-12': [{ averageSteps: 15756.3, rank: 1, username: 'User1' }],
-    },
-  }
+  })
   await page.route('**/leaderboard.json', async (route) => {
     await new Promise((resolve) => setTimeout(resolve, 1000))
 
@@ -37,9 +46,9 @@ test('displays the latest available daily leaderboard', async ({ page }) => {
   await expect(page.getByText('Loading...')).toBeVisible()
 
   await expect(page.getByRole('heading', { name: 'Leaderboard' })).toBeVisible()
-  await expect(page.getByText('Last updated: 6 Nov')).toBeVisible()
+  await expect(page.getByText('Last updated: 10 Nov')).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Daily' })).toBeVisible()
-  await expect(page.getByText('5 Nov')).toBeVisible()
+  await expect(page.getByText('9 Nov')).toBeVisible()
 
   const leaderboard = page.getByTestId('leaderboard')
   await expect(leaderboard).toBeVisible()
@@ -63,20 +72,14 @@ test('displays the latest available daily leaderboard', async ({ page }) => {
 })
 
 test('switches between daily and weekly leaderboards', async ({ page }) => {
-  const leaderboardData = {
-    daily: { '2026-11-10': [{ rank: 1, steps: 2883, username: 'User1' }] },
-    lastFetch: '2026-11-10T02:05:02',
-    monthly: [{ averageSteps: 19266.8, rank: 1, username: 'NovUser' }],
-    monthlyTeams: [{ averageSteps: 8000.0, rank: 1, team: 'Team1' }],
-    streaks10k: [{ days: 19, rank: 1, username: 'User2' }],
-    streaks5k: [{ days: 29, rank: 1, username: 'User2' }],
+  const leaderboardData = createLeaderboardData({
     weekly: {
       '2026-10-19': [
         { averageSteps: 17026.8, rank: 1, username: 'WeekUser' },
         { averageSteps: 15759.0, rank: 2, username: 'User3' },
       ],
     },
-  }
+  })
   await page.route('**/leaderboard.json', (route) =>
     route.fulfill({ json: leaderboardData }),
   )
@@ -104,20 +107,12 @@ test('switches between daily and weekly leaderboards', async ({ page }) => {
 })
 
 test('displays the November leaderboard', async ({ page }) => {
-  const leaderboardData = {
-    daily: { '2026-11-10': [{ rank: 1, steps: 2883, username: 'User1' }] },
-    lastFetch: '2026-11-10T02:05:02',
+  const leaderboardData = createLeaderboardData({
     monthly: [
       { averageSteps: 19266.8, rank: 1, username: 'NovUser' },
       { averageSteps: 16451.5, rank: 2, username: 'User2' },
     ],
-    monthlyTeams: [{ averageSteps: 8000.0, rank: 1, team: 'Team1' }],
-    streaks10k: [{ days: 19, rank: 1, username: 'User2' }],
-    streaks5k: [{ days: 29, rank: 1, username: 'User2' }],
-    weekly: {
-      '2026-10-12': [{ averageSteps: 15756.3, rank: 1, username: 'User1' }],
-    },
-  }
+  })
   await page.route('**/leaderboard.json', (route) =>
     route.fulfill({ json: leaderboardData }),
   )
@@ -136,20 +131,12 @@ test('displays the November leaderboard', async ({ page }) => {
 })
 
 test('displays the November team leaderboard', async ({ page }) => {
-  const leaderboardData = {
-    daily: { '2026-11-10': [{ rank: 1, steps: 2883, username: 'User1' }] },
-    lastFetch: '2026-11-10T02:05:02',
-    monthly: [{ averageSteps: 19266.8, rank: 1, username: 'NovUser' }],
+  const leaderboardData = createLeaderboardData({
     monthlyTeams: [
       { averageSteps: 8000.0, rank: 1, team: 'Team1' },
       { averageSteps: 6000.0, rank: 2, team: 'Team2' },
     ],
-    streaks10k: [{ days: 19, rank: 1, username: 'User2' }],
-    streaks5k: [{ days: 29, rank: 1, username: 'User2' }],
-    weekly: {
-      '2026-10-12': [{ averageSteps: 15756.3, rank: 1, username: 'User1' }],
-    },
-  }
+  })
   await page.route('**/leaderboard.json', (route) =>
     route.fulfill({ json: leaderboardData }),
   )
@@ -166,12 +153,7 @@ test('displays the November team leaderboard', async ({ page }) => {
 })
 
 test('displays the 5K streak leaderboard', async ({ page }) => {
-  const leaderboardData = {
-    daily: { '2026-11-10': [{ rank: 1, steps: 2883, username: 'User1' }] },
-    lastFetch: '2026-11-10T15:05:02',
-    monthly: [{ averageSteps: 19266.8, rank: 1, username: 'NovUser' }],
-    monthlyTeams: [{ averageSteps: 8000.0, rank: 1, team: 'Team1' }],
-    streaks10k: [{ days: 19, rank: 1, username: 'User2' }],
+  const leaderboardData = createLeaderboardData({
     streaks5k: [
       { days: 29, rank: 1, username: '5kUser' },
       { days: 29, rank: 1, username: 'User6' },
@@ -185,10 +167,7 @@ test('displays the 5K streak leaderboard', async ({ page }) => {
       { days: 17, rank: 9, username: 'User4' },
       { days: 17, rank: 9, username: 'User9' },
     ],
-    weekly: {
-      '2026-10-12': [{ averageSteps: 15756.3, rank: 1, username: 'User1' }],
-    },
-  }
+  })
   await page.route('**/leaderboard.json', (route) =>
     route.fulfill({ json: leaderboardData }),
   )
@@ -207,20 +186,12 @@ test('displays the 5K streak leaderboard', async ({ page }) => {
 })
 
 test('displays the 10K weekday streak leaderboard', async ({ page }) => {
-  const leaderboardData = {
-    daily: { '2026-11-10': [{ rank: 1, steps: 2883, username: 'User1' }] },
-    lastFetch: '2026-11-10T15:05:02',
-    monthly: [{ averageSteps: 19266.8, rank: 1, username: 'NovUser' }],
-    monthlyTeams: [{ averageSteps: 8000.0, rank: 1, team: 'Team1' }],
+  const leaderboardData = createLeaderboardData({
     streaks10k: [
       { days: 19, rank: 1, username: '10kUser2' },
       { days: 18, rank: 2, username: '10kUser1' },
     ],
-    streaks5k: [{ days: 29, rank: 1, username: '5kUser' }],
-    weekly: {
-      '2026-10-12': [{ averageSteps: 15756.3, rank: 1, username: 'User1' }],
-    },
-  }
+  })
   await page.route('**/leaderboard.json', (route) =>
     route.fulfill({ json: leaderboardData }),
   )
