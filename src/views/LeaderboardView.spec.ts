@@ -2,20 +2,37 @@ import { flushPromises, mount } from '@vue/test-utils'
 import { afterEach, describe, expect, test, vi } from 'vitest'
 import { nextTick } from 'vue'
 
+import type { LeaderboardData } from '@/types/leaderboard.ts'
+
 import LeaderboardItem from '@/components/LeaderboardItem.vue'
 
 import LeaderboardView from './LeaderboardView.vue'
 
 describe('LeaderboardView', () => {
+  const createLeaderboardData = (
+    overrides: Partial<LeaderboardData>,
+  ): LeaderboardData => ({
+    daily: { '2026-11-10': [{ rank: 1, steps: 2883, username: 'User1' }] },
+    lastFetch: '2026-11-10T02:05:02',
+    monthly: [{ averageSteps: 19266.8, rank: 1, username: 'NovUser' }],
+    monthlyTeams: [{ averageSteps: 8000.0, rank: 1, team: 'Team1' }],
+    streaks10k: [{ days: 19, rank: 1, username: '10kUser' }],
+    streaks5k: [{ days: 29, rank: 1, username: '5kUser' }],
+    weekly: {
+      '2026-10-12': [{ averageSteps: 15756.3, rank: 1, username: 'User1' }],
+    },
+    ...overrides,
+  })
+
   afterEach(() => {
     vi.unstubAllGlobals()
     vi.resetAllMocks()
   })
 
   test('displays the latest available daily leaderboard', async () => {
-    const mockLeaderboardData = {
+    const mockLeaderboardData = createLeaderboardData({
       daily: {
-        '2026-11-05': [
+        '2026-11-09': [
           { rank: 1, steps: 30000, username: 'User10' },
           { rank: 2, steps: 29636, username: 'User9' },
           { rank: 3, steps: 21120, username: 'User8' },
@@ -27,17 +44,10 @@ describe('LeaderboardView', () => {
           { rank: 9, steps: 16495, username: 'User2' },
           { rank: 10, steps: 15000, username: 'User1' },
         ],
-        '2026-11-06': [],
+        '2026-11-10': [],
       },
-      lastFetch: '2026-11-06T20:05:02',
-      monthly: [{ averageSteps: 19266.8, rank: 1, username: 'NovUser' }],
-      monthlyTeams: [{ averageSteps: 8000.0, rank: 1, team: 'Team1' }],
-      streaks10k: [{ days: 19, rank: 1, username: 'User2' }],
-      streaks5k: [{ days: 29, rank: 1, username: 'User2' }],
-      weekly: {
-        '2026-10-12': [{ averageSteps: 15756.3, rank: 1, username: 'User1' }],
-      },
-    }
+    })
+
     const fetchMock = vi
       .fn()
       .mockResolvedValue({ json: async () => mockLeaderboardData, ok: true })
@@ -48,9 +58,9 @@ describe('LeaderboardView', () => {
 
     const text = wrapper.text()
     expect(text).toContain('Leaderboard')
-    expect(text).toContain('Last updated: 6 Nov, 8:05 pm')
+    expect(text).toContain('Last updated: 10 Nov, 2:05 am')
     expect(wrapper.get('h2').text()).toBe('Daily')
-    expect(text).toContain('5 Nov')
+    expect(text).toContain('9 Nov')
 
     const leaderboardItems = wrapper.findAllComponents(LeaderboardItem)
     expect(leaderboardItems).toHaveLength(10)
@@ -64,9 +74,9 @@ describe('LeaderboardView', () => {
   })
 
   test('displays all available records when fewer than 10 exist', async () => {
-    const mockLeaderboardData = {
+    const mockLeaderboardData = createLeaderboardData({
       daily: {
-        '2026-11-05': [
+        '2026-11-09': [
           { rank: 1, steps: 31389, username: 'User10' },
           { rank: 2, steps: 30636, username: 'User9' },
           { rank: 3, steps: 21120, username: 'User8' },
@@ -78,17 +88,10 @@ describe('LeaderboardView', () => {
           { rank: 9, steps: 16495, username: 'User2' },
           { rank: 10, steps: 15445, username: 'User1' },
         ],
-        '2026-11-06': [{ rank: 1, steps: 589, username: 'User9' }],
+        '2026-11-10': [{ rank: 1, steps: 589, username: 'User9' }],
       },
-      lastFetch: '2026-11-06T20:05:02',
-      monthly: [{ averageSteps: 19266.8, rank: 1, username: 'NovUser' }],
-      monthlyTeams: [{ averageSteps: 8000.0, rank: 1, team: 'Team1' }],
-      streaks10k: [{ days: 19, rank: 1, username: 'User2' }],
-      streaks5k: [{ days: 29, rank: 1, username: 'User2' }],
-      weekly: {
-        '2026-10-12': [{ averageSteps: 15756.3, rank: 1, username: 'User1' }],
-      },
-    }
+    })
+
     const fetchMock = vi
       .fn()
       .mockResolvedValue({ json: async () => mockLeaderboardData, ok: true })
@@ -110,13 +113,7 @@ describe('LeaderboardView', () => {
   })
 
   test('displays the latest available weekly leaderboard', async () => {
-    const mockLeaderboardData = {
-      daily: { '2026-11-10': [{ rank: 1, steps: 2883, username: 'User1' }] },
-      lastFetch: '2026-11-10T02:05:02',
-      monthly: [{ averageSteps: 19266.8, rank: 1, username: 'NovUser' }],
-      monthlyTeams: [{ averageSteps: 8000.0, rank: 1, team: 'Team1' }],
-      streaks10k: [{ days: 19, rank: 1, username: 'User2' }],
-      streaks5k: [{ days: 29, rank: 1, username: 'User2' }],
+    const mockLeaderboardData = createLeaderboardData({
       weekly: {
         '2026-10-12': [
           { averageSteps: 15756.3, rank: 1, username: 'User1' },
@@ -128,7 +125,7 @@ describe('LeaderboardView', () => {
           { averageSteps: 15136.3, rank: 3, username: 'User1' },
         ],
       },
-    }
+    })
     const fetchMock = vi
       .fn()
       .mockResolvedValue({ json: async () => mockLeaderboardData, ok: true })
@@ -154,20 +151,12 @@ describe('LeaderboardView', () => {
   })
 
   test('displays the November leaderboard', async () => {
-    const mockLeaderboardData = {
-      daily: { '2026-11-10': [{ rank: 1, steps: 2883, username: 'User1' }] },
-      lastFetch: '2026-11-10T02:05:02',
+    const mockLeaderboardData = createLeaderboardData({
       monthly: [
         { averageSteps: 19266.8, rank: 1, username: 'NovUser' },
         { averageSteps: 16451.5, rank: 2, username: 'User2' },
       ],
-      monthlyTeams: [{ averageSteps: 8000.0, rank: 1, team: 'Team1' }],
-      streaks10k: [{ days: 19, rank: 1, username: 'User2' }],
-      streaks5k: [{ days: 29, rank: 1, username: 'User2' }],
-      weekly: {
-        '2026-10-12': [{ averageSteps: 15756.3, rank: 1, username: 'User1' }],
-      },
-    }
+    })
     const fetchMock = vi
       .fn()
       .mockResolvedValue({ json: async () => mockLeaderboardData, ok: true })
@@ -193,20 +182,12 @@ describe('LeaderboardView', () => {
   })
 
   test('displays the November team leaderboard', async () => {
-    const mockLeaderboardData = {
-      daily: { '2026-11-10': [{ rank: 1, steps: 2883, username: 'User1' }] },
-      lastFetch: '2026-11-10T02:05:02',
-      monthly: [{ averageSteps: 19266.8, rank: 1, username: 'NovUser' }],
+    const mockLeaderboardData = createLeaderboardData({
       monthlyTeams: [
         { averageSteps: 8000.0, rank: 1, team: 'Team1' },
         { averageSteps: 6000.0, rank: 2, team: 'Team2' },
       ],
-      streaks10k: [{ days: 19, rank: 1, username: 'User2' }],
-      streaks5k: [{ days: 29, rank: 1, username: 'User2' }],
-      weekly: {
-        '2026-10-12': [{ averageSteps: 15756.3, rank: 1, username: 'User1' }],
-      },
-    }
+    })
     const fetchMock = vi
       .fn()
       .mockResolvedValue({ json: async () => mockLeaderboardData, ok: true })
@@ -232,12 +213,7 @@ describe('LeaderboardView', () => {
   })
 
   test('displays the 5K streak leaderboard', async () => {
-    const mockLeaderboardData = {
-      daily: { '2026-11-10': [{ rank: 1, steps: 2883, username: 'User1' }] },
-      lastFetch: '2026-11-10T15:05:02',
-      monthly: [{ averageSteps: 19266.8, rank: 1, username: 'NovUser' }],
-      monthlyTeams: [{ averageSteps: 8000.0, rank: 1, team: 'Team1' }],
-      streaks10k: [{ days: 19, rank: 1, username: 'User2' }],
+    const mockLeaderboardData = createLeaderboardData({
       streaks5k: [
         { days: 29, rank: 1, username: '5kUser' },
         { days: 29, rank: 1, username: 'User6' },
@@ -251,10 +227,7 @@ describe('LeaderboardView', () => {
         { days: 17, rank: 9, username: 'User4' },
         { days: 17, rank: 9, username: 'User9' },
       ],
-      weekly: {
-        '2026-10-12': [{ averageSteps: 15756.3, rank: 1, username: 'User1' }],
-      },
-    }
+    })
     const fetchMock = vi
       .fn()
       .mockResolvedValue({ json: async () => mockLeaderboardData, ok: true })
@@ -267,7 +240,7 @@ describe('LeaderboardView', () => {
 
     const text = wrapper.text()
     expect(text).toContain('Leaderboard')
-    expect(text).toContain('Last updated: 10 Nov, 3:05 pm')
+    expect(text).toContain('Last updated: 10 Nov, 2:05 am')
     expect(wrapper.get('h2').text()).toBe('Streak')
     expect(text).toContain('12 Oct - 10 Nov')
 
@@ -280,20 +253,12 @@ describe('LeaderboardView', () => {
   })
 
   test('displays the 10K weekday streak leaderboard', async () => {
-    const mockLeaderboardData = {
-      daily: { '2026-11-10': [{ rank: 1, steps: 2883, username: 'User1' }] },
-      lastFetch: '2026-11-10T15:05:02',
-      monthly: [{ averageSteps: 19266.8, rank: 1, username: 'NovUser' }],
-      monthlyTeams: [{ averageSteps: 8000.0, rank: 1, team: 'Team1' }],
+    const mockLeaderboardData = createLeaderboardData({
       streaks10k: [
         { days: 19, rank: 1, username: '10kUser2' },
         { days: 18, rank: 2, username: '10kUser1' },
       ],
-      streaks5k: [{ days: 29, rank: 1, username: '5kUser' }],
-      weekly: {
-        '2026-10-12': [{ averageSteps: 15756.3, rank: 1, username: 'User1' }],
-      },
-    }
+    })
     const fetchMock = vi
       .fn()
       .mockResolvedValue({ json: async () => mockLeaderboardData, ok: true })
