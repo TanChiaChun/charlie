@@ -49,6 +49,7 @@ test('displays the latest available daily leaderboard', async ({ page }) => {
   await expect(page.getByText('Last updated: 10 Nov')).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Daily' })).toBeVisible()
   await expect(page.getByText('9 Nov')).toBeVisible()
+  await expect(page.getByText('steps')).toBeVisible()
 
   const leaderboard = page.getByTestId('leaderboard')
   await expect(leaderboard).toBeVisible()
@@ -96,6 +97,7 @@ test('switches between daily and weekly leaderboards', async ({ page }) => {
   await page.getByRole('tab', { name: 'Weekly' }).click()
   await expect(page.getByRole('heading', { name: 'Weekly' })).toBeVisible()
   await expect(page.getByText('19 Oct - 25 Oct')).toBeVisible()
+  await expect(page.getByText('steps/day')).toBeVisible()
   await expect(records).toHaveCount(2)
   await expect(firstRecord).toContainText('WeekUser')
   await expect(firstRecord).toContainText('17,026')
@@ -121,6 +123,7 @@ test('displays the November leaderboard', async ({ page }) => {
   await page.getByRole('tab', { name: 'November' }).click()
   await expect(page.getByRole('heading', { name: 'November' })).toBeVisible()
   await expect(page.getByText('1 Nov - 10 Nov')).toBeVisible()
+  await expect(page.getByText('steps/day')).toBeVisible()
 
   const records = page.getByTestId('leaderboard').locator(':scope > div')
   await expect(records).toHaveCount(2)
@@ -176,6 +179,7 @@ test('displays the 5K streak leaderboard', async ({ page }) => {
   await page.getByRole('tab', { name: 'Streaks' }).click()
   await expect(page.getByRole('heading', { name: 'Streak' })).toBeVisible()
   await expect(page.getByText('12 Oct - 10 Nov')).toBeVisible()
+  await expect(page.getByText('days')).toBeVisible()
 
   const records = page.getByTestId('leaderboard').locator(':scope > div')
   await expect(records).toHaveCount(11)

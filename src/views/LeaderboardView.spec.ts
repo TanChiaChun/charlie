@@ -61,6 +61,7 @@ describe('LeaderboardView', () => {
     expect(text).toContain('Last updated: 10 Nov, 2:05 am')
     expect(wrapper.get('h2').text()).toBe('Daily')
     expect(text).toContain('9 Nov')
+    expect(text).toContain('steps')
 
     const leaderboardItems = wrapper.findAllComponents(LeaderboardItem)
     expect(leaderboardItems).toHaveLength(10)
@@ -141,6 +142,7 @@ describe('LeaderboardView', () => {
     expect(text).toContain('Last updated: 10 Nov, 2:05 am')
     expect(wrapper.get('h2').text()).toBe('Weekly')
     expect(text).toContain('19 Oct - 25 Oct')
+    expect(text).toContain('steps/day')
 
     const leaderboardItems = wrapper.findAllComponents(LeaderboardItem)
     expect(leaderboardItems).toHaveLength(3)
@@ -172,6 +174,7 @@ describe('LeaderboardView', () => {
     expect(text).toContain('Last updated: 10 Nov, 2:05 am')
     expect(wrapper.get('h2').text()).toBe('November')
     expect(text).toContain('1 Nov - 10 Nov')
+    expect(text).toContain('steps/day')
 
     const leaderboardItems = wrapper.findAllComponents(LeaderboardItem)
     expect(leaderboardItems).toHaveLength(2)
@@ -243,6 +246,7 @@ describe('LeaderboardView', () => {
     expect(text).toContain('Last updated: 10 Nov, 2:05 am')
     expect(wrapper.get('h2').text()).toBe('Streak')
     expect(text).toContain('12 Oct - 10 Nov')
+    expect(text).toContain('days')
 
     const leaderboardItems = wrapper.findAllComponents(LeaderboardItem)
     expect(leaderboardItems).toHaveLength(11)
