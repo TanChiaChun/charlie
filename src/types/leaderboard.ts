@@ -1,7 +1,11 @@
-export interface DailyLeaderboardRecord {
-  rank: number
-  steps: number
-  username: string
+export interface LeaderboardData {
+  daily: Record<string, DailyLeaderboardRecord[]>
+  lastFetch: string
+  monthly: PeriodLeaderboardRecord[]
+  monthlyTeams: TeamLeaderboardRecord[]
+  streaks10k: StreakLeaderboardRecord[]
+  streaks5k: StreakLeaderboardRecord[]
+  weekly: Record<string, PeriodLeaderboardRecord[]>
 }
 
 export interface LeaderboardRecord {
@@ -10,19 +14,25 @@ export interface LeaderboardRecord {
   value: number
 }
 
-export interface PeriodLeaderboardRecord {
+interface DailyLeaderboardRecord {
+  rank: number
+  steps: number
+  username: string
+}
+
+interface PeriodLeaderboardRecord {
   averageSteps: number
   rank: number
   username: string
 }
 
-export interface StreakLeaderboardRecord {
+interface StreakLeaderboardRecord {
   days: number
   rank: number
   username: string
 }
 
-export interface TeamLeaderboardRecord {
+interface TeamLeaderboardRecord {
   averageSteps: number
   rank: number
   team: string
