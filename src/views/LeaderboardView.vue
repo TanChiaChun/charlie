@@ -26,19 +26,23 @@ const lastUpdated = computed(() =>
     : undefined,
 )
 const selectedDateString = computed(() => {
-  if (
-    selectedPeriod.value === 'monthly' ||
-    selectedPeriod.value === 'streaks'
-  ) {
-    return leaderboardData.value?.lastFetch.slice(0, 10)
+  switch (selectedPeriod.value) {
+    case 'daily':
+    case 'weekly':
+      const data = leaderboardData.value?.[selectedPeriod.value] ?? {}
+      const dates = Object.keys(data).sort().reverse()
+
+      return dates.find(
+        (date) => data[date] !== undefined && data[date]?.length > 0,
+      )
+
+    case 'monthly':
+    case 'streaks':
+      return leaderboardData.value?.lastFetch.slice(0, 10)
+
+    default:
+      return undefined
   }
-
-  const data = leaderboardData.value?.[selectedPeriod.value] ?? {}
-  const dates = Object.keys(data).sort().reverse()
-
-  return dates.find(
-    (date) => data[date] !== undefined && data[date]?.length > 0,
-  )
 })
 const selectedDate = computed(() =>
   selectedDateString.value ? new Date(selectedDateString.value) : undefined,
