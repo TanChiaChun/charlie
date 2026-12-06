@@ -89,6 +89,22 @@ const formattedLatestDate = computed(() => {
       return ''
   }
 })
+const leaderboardUnit = computed(() => {
+  switch (selectedPeriod.value) {
+    case 'daily':
+      return 'steps'
+
+    case 'monthly':
+    case 'weekly':
+      return 'steps/day'
+
+    case 'streaks':
+      return 'days'
+
+    default:
+      return undefined
+  }
+})
 const latestRecords = computed(() => {
   switch (selectedPeriod.value) {
     case 'daily': {
@@ -205,12 +221,18 @@ onMounted(async () => {
     </Tabs>
 
     <div class="mx-auto max-w-xl space-y-5">
-      <div class="flex items-center justify-between">
-        <h2 class="font-semibold sm:text-lg">
-          {{ periodTitles[selectedPeriod] }}
-        </h2>
-        <span class="text-muted-foreground text-sm">{{
-          formattedLatestDate
+      <div class="flex items-baseline justify-between gap-2">
+        <div class="flex items-baseline gap-2">
+          <h2 class="font-semibold sm:text-lg">
+            {{ periodTitles[selectedPeriod] }}
+          </h2>
+          <span class="text-muted-foreground text-sm sm:text-base"
+            >({{ formattedLatestDate }})</span
+          >
+        </div>
+
+        <span class="text-muted-foreground text-xs sm:text-sm">{{
+          leaderboardUnit
         }}</span>
       </div>
 
