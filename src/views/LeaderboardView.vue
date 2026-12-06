@@ -25,7 +25,7 @@ const lastUpdated = computed(() =>
     ? new Date(leaderboardData.value.lastFetch)
     : undefined,
 )
-const latestDateString = computed(() => {
+const selectedDateString = computed(() => {
   if (
     selectedPeriod.value === 'monthly' ||
     selectedPeriod.value === 'streaks'
@@ -40,20 +40,20 @@ const latestDateString = computed(() => {
     (date) => data[date] !== undefined && data[date]?.length > 0,
   )
 })
-const latestDate = computed(() =>
-  latestDateString.value ? new Date(latestDateString.value) : undefined,
+const selectedDate = computed(() =>
+  selectedDateString.value ? new Date(selectedDateString.value) : undefined,
 )
-const formattedLatestDate = computed(() => {
+const formattedSelectedDate = computed(() => {
   const formatDate = (date: Date): string =>
     date.toLocaleDateString('en-SG', { day: 'numeric', month: 'short' })
 
-  if (!latestDate.value) {
+  if (!selectedDate.value) {
     return ''
   }
 
   switch (selectedPeriod.value) {
     case 'daily':
-      return formatDate(latestDate.value)
+      return formatDate(selectedDate.value)
 
     case 'monthly': {
       if (!lastUpdated.value) {
@@ -69,20 +69,20 @@ const formattedLatestDate = computed(() => {
 
     case 'streaks': {
       const minDate = new Date(2026, 9, 12)
-      return `${formatDate(minDate)} - ${formatDate(latestDate.value)}`
+      return `${formatDate(minDate)} - ${formatDate(selectedDate.value)}`
     }
 
     case 'weekly': {
       if (!lastUpdated.value) {
         return ''
       }
-      const weekFullEndDate = new Date(latestDate.value)
+      const weekFullEndDate = new Date(selectedDate.value)
       weekFullEndDate.setDate(weekFullEndDate.getDate() + 6)
       const weekEndDate =
         weekFullEndDate < lastUpdated.value
           ? weekFullEndDate
           : lastUpdated.value
-      return `${formatDate(latestDate.value)} - ${formatDate(weekEndDate)}`
+      return `${formatDate(selectedDate.value)} - ${formatDate(weekEndDate)}`
     }
 
     default:
@@ -108,10 +108,11 @@ const leaderboardUnit = computed(() => {
 const latestRecords = computed(() => {
   switch (selectedPeriod.value) {
     case 'daily': {
-      if (!latestDateString.value) {
+      if (!selectedDateString.value) {
         return undefined
       }
-      const dailyRecords = leaderboardData.value?.daily[latestDateString.value]
+      const dailyRecords =
+        leaderboardData.value?.daily[selectedDateString.value]
       return dailyRecords?.map(({ rank, steps, username }) => ({
         name: username,
         rank,
@@ -154,11 +155,11 @@ const latestRecords = computed(() => {
     }
 
     case 'weekly': {
-      if (!latestDateString.value) {
+      if (!selectedDateString.value) {
         return undefined
       }
       const weeklyRecords =
-        leaderboardData.value?.weekly[latestDateString.value]
+        leaderboardData.value?.weekly[selectedDateString.value]
       return weeklyRecords?.map(({ averageSteps, rank, username }) => ({
         name: username,
         rank,
@@ -227,7 +228,7 @@ onMounted(async () => {
             {{ periodTitles[selectedPeriod] }}
           </h2>
           <span class="text-muted-foreground text-sm sm:text-base"
-            >({{ formattedLatestDate }})</span
+            >({{ formattedSelectedDate }})</span
           >
         </div>
 
