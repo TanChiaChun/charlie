@@ -205,13 +205,13 @@ onMounted(async () => {
     </Tabs>
 
     <div class="mx-auto max-w-xl space-y-5">
-      <div class="flex items-center justify-between">
+      <div class="flex items-baseline gap-2">
         <h2 class="font-semibold sm:text-lg">
           {{ periodTitles[selectedPeriod] }}
         </h2>
-        <span class="text-muted-foreground text-sm">{{
-          formattedLatestDate
-        }}</span>
+        <span class="text-muted-foreground text-sm sm:text-base"
+          >({{ formattedLatestDate }})</span
+        >
       </div>
 
       <div class="flex flex-col gap-6 sm:gap-7" data-testid="leaderboard">
