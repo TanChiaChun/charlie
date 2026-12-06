@@ -323,8 +323,8 @@ def get_ranked_streak_entries(
         (
             (user, stats)
             for user, stats in stats_by_user.items()
-            if isinstance(stats["longestStreakRank"], int)
-            and stats["longestStreakRank"] <= 10
+            if isinstance(rank := stats.get("longestStreakRank"), int)
+            and rank <= 10
         ),
         key=lambda x: (x[1]["longestStreakRank"], x[0].casefold()),
     )

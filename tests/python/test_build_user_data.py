@@ -222,7 +222,6 @@ def test_get_ranked_streak_entries() -> None:
             "currentStreak": 0,
             "currentStreakStart": None,
             "currentStreakEnd": None,
-            "longestStreakRank": None,
         },
         "user3": {
             "longestStreak": 25,
