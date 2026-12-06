@@ -6,6 +6,8 @@ import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import { nextTick } from 'vue'
 import { createRouter, createWebHashHistory } from 'vue-router'
 
+import type { UserData } from '@/types/user'
+
 import StatsCard from '@/components/StatsCard.vue'
 
 import UserView from './UserView.vue'
@@ -35,7 +37,7 @@ describe('UserView', () => {
     })
 
   test('renders user details and statistics correctly', async () => {
-    const mockUserData = {
+    const mockUserData: UserData = {
       dailySteps: { '10/31': 8326, '11/01': 13668 },
       lastFetch: '2026-11-01T23:05:02',
       stats: {
@@ -124,7 +126,7 @@ describe('UserView', () => {
   })
 
   test('renders zero values when user has no activity', async () => {
-    const mockUserData = {
+    const mockUserData: UserData = {
       dailySteps: { '10/31': 0 },
       lastFetch: '2026-11-03T23:05:02',
       stats: {
@@ -199,7 +201,7 @@ describe('UserView', () => {
   })
 
   test('displays the completed November date range after November', async () => {
-    const mockUserData = {
+    const mockUserData: UserData = {
       dailySteps: { '10/31': 0 },
       lastFetch: '2026-12-01T23:05:02',
       stats: {

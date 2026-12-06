@@ -1,5 +1,7 @@
 import { expect, test } from '@playwright/test'
 
+import type { UserData } from '@/types/user.ts'
+
 test('displays not found page at root', async ({ page }) => {
   await page.goto('/')
 
@@ -10,7 +12,7 @@ test('displays not found page at root', async ({ page }) => {
 })
 
 test('navigates from user view to leaderboard', async ({ page }) => {
-  const userData = {
+  const userData: UserData = {
     dailySteps: { '10/31': 8326, '11/01': 13668 },
     lastFetch: '2026-11-01T23:05:02',
     stats: {
@@ -34,6 +36,7 @@ test('navigates from user view to leaderboard', async ({ page }) => {
       weeklyAverage: 10997.0,
       weeklyRank: 11,
     },
+    team: 'Team1',
     username: 'User1',
   }
   await page.route('**/users/zocJvWkQ.json', async (route) => {
