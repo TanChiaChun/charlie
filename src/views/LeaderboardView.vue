@@ -1,10 +1,12 @@
 <script setup lang="ts">
+import { ChevronLeft, ChevronRight } from '@lucide/vue'
 import { computed, onMounted, ref } from 'vue'
 
 import type { LeaderboardData } from '@/types/leaderboard'
 
 import LeaderboardItem from '@/components/LeaderboardItem.vue'
 import PageHeader from '@/components/PageHeader.vue'
+import { Button } from '@/components/ui/button'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
 
 const periodTitles = {
@@ -25,10 +27,15 @@ const lastUpdated = computed(() =>
     ? new Date(leaderboardData.value.lastFetch)
     : undefined,
 )
+const weekStartDates = computed(() =>
+  Object.keys(leaderboardData.value?.weekly ?? {})
+    .filter((date) => (leaderboardData.value?.weekly[date]?.length ?? 0) > 0)
+    .sort(),
+)
+const selectedWeek = ref<string>()
 const selectedDateString = computed(() => {
   switch (selectedPeriod.value) {
     case 'daily':
-    case 'weekly':
       const data = leaderboardData.value?.[selectedPeriod.value] ?? {}
       const dates = Object.keys(data).sort().reverse()
 
@@ -37,8 +44,11 @@ const selectedDateString = computed(() => {
       )
 
     case 'monthly':
+
     case 'streaks':
       return leaderboardData.value?.lastFetch.slice(0, 10)
+    case 'weekly':
+      return selectedWeek.value
 
     default:
       return undefined
@@ -109,6 +119,14 @@ const leaderboardUnit = computed(() => {
       return undefined
   }
 })
+const canNavigatePrevious = computed(
+  () => weekStartDates.value.indexOf(selectedWeek.value ?? '') > 0,
+)
+const canNavigateNext = computed(
+  () =>
+    weekStartDates.value.indexOf(selectedWeek.value ?? '') <
+    weekStartDates.value.length - 1,
+)
 const latestRecords = computed(() => {
   switch (selectedPeriod.value) {
     case 'daily': {
@@ -177,6 +195,17 @@ const latestRecords = computed(() => {
 })
 const maxValue = computed(() => latestRecords.value?.at(0)?.value ?? 1)
 
+function navigateWeek(direction: -1 | 1): void {
+  if (!selectedWeek.value) {
+    return
+  }
+
+  const index = weekStartDates.value.indexOf(selectedWeek.value)
+  const nextIndex = index + direction
+
+  selectedWeek.value = weekStartDates.value.at(nextIndex)
+}
+
 onMounted(async () => {
   try {
     const response = await fetch(
@@ -190,6 +219,7 @@ onMounted(async () => {
     }
 
     leaderboardData.value = await response.json()
+    selectedWeek.value = weekStartDates.value.at(-1)
     status.value = 'success'
   } catch {
     status.value = 'error'
@@ -225,20 +255,47 @@ onMounted(async () => {
       </TabsList>
     </Tabs>
 
-    <div class="mx-auto max-w-xl space-y-5">
-      <div class="flex items-baseline justify-between gap-2">
-        <div class="flex items-baseline gap-2">
-          <h2 class="font-semibold sm:text-lg">
-            {{ periodTitles[selectedPeriod] }}
-          </h2>
-          <span class="text-muted-foreground text-sm sm:text-base"
-            >({{ formattedSelectedDate }})</span
-          >
+    <div class="mx-auto max-w-xl space-y-4">
+      <div class="space-y-2">
+        <div class="flex items-baseline justify-between gap-2">
+          <div class="flex items-baseline gap-2">
+            <h2 class="font-semibold sm:text-lg">
+              {{ periodTitles[selectedPeriod] }}
+            </h2>
+            <span class="text-muted-foreground text-sm sm:text-base"
+              >({{ formattedSelectedDate }})</span
+            >
+          </div>
+
+          <span class="text-muted-foreground text-xs sm:text-sm">{{
+            leaderboardUnit
+          }}</span>
         </div>
 
-        <span class="text-muted-foreground text-xs sm:text-sm">{{
-          leaderboardUnit
-        }}</span>
+        <div
+          v-if="selectedPeriod === 'weekly'"
+          class="flex justify-between"
+          :class="{ 'justify-end': !canNavigatePrevious }"
+        >
+          <Button
+            v-if="canNavigatePrevious"
+            variant="ghost"
+            class="has-[>svg]:px-1"
+            @click="navigateWeek(-1)"
+          >
+            <ChevronLeft />
+            Previous
+          </Button>
+          <Button
+            v-if="canNavigateNext"
+            variant="ghost"
+            class="has-[>svg]:px-1"
+            @click="navigateWeek(1)"
+          >
+            Next
+            <ChevronRight />
+          </Button>
+        </div>
       </div>
 
       <div class="flex flex-col gap-6 sm:gap-7" data-testid="leaderboard">
