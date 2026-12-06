@@ -300,6 +300,36 @@ def get_last_fetch() -> str:
     return dt.datetime.strptime(latest_file.stem, "%Y%m%d%H%M%S").isoformat()
 
 
+def get_ranked_entries[T: (DailyStats, PeriodStats)](
+    stats_by_name: Mapping[str, T], limit: int | None
+) -> list[tuple[str, T]]:
+    """Return ranked entries sorted by rank and name, up to specified limit."""
+    return sorted(
+        (
+            (name, stats)
+            for name, stats in stats_by_name.items()
+            if stats["rank"] is not None
+            and (limit is None or stats["rank"] <= limit)
+        ),
+        key=lambda x: (x[1]["rank"], x[0].casefold()),
+    )
+
+
+def get_ranked_streak_entries(
+    stats_by_user: Mapping[str, StreaksStats],
+) -> list[tuple[str, StreaksStats]]:
+    """Return ranked streak entries sorted by rank and username."""
+    return sorted(
+        (
+            (user, stats)
+            for user, stats in stats_by_user.items()
+            if isinstance(stats["longestStreakRank"], int)
+            and stats["longestStreakRank"] <= 10
+        ),
+        key=lambda x: (x[1]["longestStreakRank"], x[0].casefold()),
+    )
+
+
 def get_recent_daily_steps(
     daily_steps: dict[str, int], last_fetch_date: dt.date
 ) -> dict[str, int]:
@@ -401,14 +431,7 @@ def write_leaderboard_json_file(
     # pylint: disable=too-many-locals
     daily_leaderboard = {}
     for date, user_stats in leaderboard_data.daily_stats.items():
-        sorted_user_stats = sorted(
-            (
-                (user, stats)
-                for user, stats in user_stats.items()
-                if stats["rank"] is not None and stats["rank"] <= 10
-            ),
-            key=lambda x: (x[1]["rank"], x[0].casefold()),
-        )
+        sorted_user_stats = get_ranked_entries(user_stats, 10)
         daily_leaderboard[date.isoformat()] = [
             {
                 "rank": stats["rank"],
@@ -420,14 +443,7 @@ def write_leaderboard_json_file(
 
     weekly_leaderboard = {}
     for week_start, week_stats in leaderboard_data.weekly_stats.items():
-        sorted_week_stats = sorted(
-            (
-                (user, stats)
-                for user, stats in week_stats.items()
-                if stats["rank"] is not None and stats["rank"] <= 10
-            ),
-            key=lambda x: (x[1]["rank"], x[0].casefold()),
-        )
+        sorted_week_stats = get_ranked_entries(week_stats, 10)
         weekly_leaderboard[week_start.isoformat()] = [
             {
                 "rank": stats["rank"],
@@ -437,13 +453,8 @@ def write_leaderboard_json_file(
             for user, stats in sorted_week_stats
         ]
 
-    sorted_monthly_stats = sorted(
-        (
-            (user, stats)
-            for user, stats in leaderboard_data.monthly_stats.items()
-            if stats["rank"] is not None and stats["rank"] <= 20
-        ),
-        key=lambda x: (x[1]["rank"], x[0].casefold()),
+    sorted_monthly_stats = get_ranked_entries(
+        leaderboard_data.monthly_stats, 20
     )
     monthly_leaderboard = [
         {
@@ -454,13 +465,8 @@ def write_leaderboard_json_file(
         for user, stats in sorted_monthly_stats
     ]
 
-    sorted_monthly_team_stats = sorted(
-        (
-            (team, stats)
-            for team, stats in leaderboard_data.monthly_team_stats.items()
-            if stats["rank"] is not None
-        ),
-        key=lambda x: (x[1]["rank"], x[0].casefold()),
+    sorted_monthly_team_stats = get_ranked_entries(
+        leaderboard_data.monthly_team_stats, None
     )
     monthly_team_leaderboard = [
         {
@@ -471,14 +477,8 @@ def write_leaderboard_json_file(
         for team, stats in sorted_monthly_team_stats
     ]
 
-    sorted_streaks_5k_stats = sorted(
-        (
-            (user, stats)
-            for user, stats in leaderboard_data.streaks_5k_stats.items()
-            if isinstance(stats["longestStreakRank"], int)
-            and stats["longestStreakRank"] <= 10
-        ),
-        key=lambda x: (x[1]["longestStreakRank"], x[0].casefold()),
+    sorted_streaks_5k_stats = get_ranked_streak_entries(
+        leaderboard_data.streaks_5k_stats
     )
     streaks_5k_leaderboard = [
         {
@@ -489,14 +489,8 @@ def write_leaderboard_json_file(
         for user, stats in sorted_streaks_5k_stats
     ]
 
-    sorted_streaks_10k_stats = sorted(
-        (
-            (user, stats)
-            for user, stats in leaderboard_data.streaks_10k_stats.items()
-            if isinstance(stats["longestStreakRank"], int)
-            and stats["longestStreakRank"] <= 10
-        ),
-        key=lambda x: (x[1]["longestStreakRank"], x[0].casefold()),
+    sorted_streaks_10k_stats = get_ranked_streak_entries(
+        leaderboard_data.streaks_10k_stats
     )
     streaks_10k_leaderboard = [
         {

@@ -184,6 +184,115 @@ def test_get_last_fetch(
     assert build_user_data.get_last_fetch() == "2026-10-26T01:05:02"
 
 
+def test_get_ranked_entries_with_limit() -> None:
+    stats_by_name: dict[str, build_user_data.DailyStats] = {
+        "user1": {"steps": 10339, "rank": 1},
+        "user2": {"steps": 6215, "rank": 3},
+        "User3": {"steps": 10339, "rank": 1},
+        "user9": {"steps": 5159, "rank": 5},
+        "user12": {"steps": 0, "rank": None},
+        "user4": {"steps": 5818, "rank": 4},
+    }
+
+    assert build_user_data.get_ranked_entries(stats_by_name, 3) == [
+        ("user1", {"steps": 10339, "rank": 1}),
+        ("User3", {"steps": 10339, "rank": 1}),
+        ("user2", {"steps": 6215, "rank": 3}),
+    ]
+
+
+def test_get_ranked_entries_without_limit() -> None:
+    stats_by_name: dict[str, build_user_data.PeriodStats] = {
+        "team1": {"averageSteps": 9000.0, "rank": 1},
+        "team2": {"averageSteps": 6000.0, "rank": 2},
+    }
+
+    assert build_user_data.get_ranked_entries(stats_by_name, None) == [
+        ("team1", {"averageSteps": 9000.0, "rank": 1}),
+        ("team2", {"averageSteps": 6000.0, "rank": 2}),
+    ]
+
+
+def test_get_ranked_streak_entries() -> None:
+    stats_by_user: dict[str, build_user_data.StreaksStats] = {
+        "user1": {
+            "longestStreak": 0,
+            "longestStreakStart": None,
+            "longestStreakEnd": None,
+            "currentStreak": 0,
+            "currentStreakStart": None,
+            "currentStreakEnd": None,
+            "longestStreakRank": None,
+        },
+        "user3": {
+            "longestStreak": 25,
+            "longestStreakStart": dt.date(2026, 10, 12),
+            "longestStreakEnd": dt.date(2026, 11, 5),
+            "currentStreak": 0,
+            "currentStreakStart": None,
+            "currentStreakEnd": None,
+            "longestStreakRank": 1,
+        },
+        "user6": {
+            "longestStreak": 24,
+            "longestStreakStart": dt.date(2026, 10, 12),
+            "longestStreakEnd": dt.date(2026, 11, 4),
+            "currentStreak": 0,
+            "currentStreakStart": None,
+            "currentStreakEnd": None,
+            "longestStreakRank": 3,
+        },
+        "user10": {
+            "longestStreak": 25,
+            "longestStreakStart": dt.date(2026, 10, 12),
+            "longestStreakEnd": dt.date(2026, 11, 5),
+            "currentStreak": 0,
+            "currentStreakStart": None,
+            "currentStreakEnd": None,
+            "longestStreakRank": 1,
+        },
+    }
+
+    assert build_user_data.get_ranked_streak_entries(stats_by_user) == [
+        (
+            "user10",
+            {
+                "longestStreak": 25,
+                "longestStreakStart": dt.date(2026, 10, 12),
+                "longestStreakEnd": dt.date(2026, 11, 5),
+                "currentStreak": 0,
+                "currentStreakStart": None,
+                "currentStreakEnd": None,
+                "longestStreakRank": 1,
+            },
+        ),
+        (
+            "user3",
+            {
+                "longestStreak": 25,
+                "longestStreakStart": dt.date(2026, 10, 12),
+                "longestStreakEnd": dt.date(2026, 11, 5),
+                "currentStreak": 0,
+                "currentStreakStart": None,
+                "currentStreakEnd": None,
+                "longestStreakRank": 1,
+            },
+        ),
+        (
+            "user6",
+            {
+                "longestStreak": 24,
+                "longestStreakStart": dt.date(2026, 10, 12),
+                "longestStreakEnd": dt.date(2026, 11, 4),
+                "currentStreak": 0,
+                "currentStreakStart": None,
+                "currentStreakEnd": None,
+                "longestStreakRank": 3,
+            },
+        ),
+    ]
+
+
 def test_get_recent_daily_steps() -> None:
     daily_steps = {
         "11/09": 1664,
