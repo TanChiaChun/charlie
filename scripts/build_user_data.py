@@ -428,77 +428,70 @@ def write_leaderboard_json_file(
     last_fetch: str,
 ) -> None:
     """Write leaderboard data to a JSON file."""
-    # pylint: disable=too-many-locals
     daily_leaderboard = {}
     for date, user_stats in leaderboard_data.daily_stats.items():
-        sorted_user_stats = get_ranked_entries(user_stats, 10)
         daily_leaderboard[date.isoformat()] = [
             {
                 "rank": stats["rank"],
                 "steps": stats["steps"],
                 "username": user,
             }
-            for user, stats in sorted_user_stats
+            for user, stats in get_ranked_entries(user_stats, 10)
         ]
 
     weekly_leaderboard = {}
     for week_start, week_stats in leaderboard_data.weekly_stats.items():
-        sorted_week_stats = get_ranked_entries(week_stats, 10)
         weekly_leaderboard[week_start.isoformat()] = [
             {
                 "rank": stats["rank"],
                 "averageSteps": stats["averageSteps"],
                 "username": user,
             }
-            for user, stats in sorted_week_stats
+            for user, stats in get_ranked_entries(week_stats, 10)
         ]
 
-    sorted_monthly_stats = get_ranked_entries(
-        leaderboard_data.monthly_stats, 20
-    )
     monthly_leaderboard = [
         {
             "rank": stats["rank"],
             "averageSteps": stats["averageSteps"],
             "username": user,
         }
-        for user, stats in sorted_monthly_stats
+        for user, stats in get_ranked_entries(
+            leaderboard_data.monthly_stats, 20
+        )
     ]
 
-    sorted_monthly_team_stats = get_ranked_entries(
-        leaderboard_data.monthly_team_stats, None
-    )
     monthly_team_leaderboard = [
         {
             "rank": stats["rank"],
             "averageSteps": stats["averageSteps"],
             "team": team,
         }
-        for team, stats in sorted_monthly_team_stats
+        for team, stats in get_ranked_entries(
+            leaderboard_data.monthly_team_stats, None
+        )
     ]
 
-    sorted_streaks_5k_stats = get_ranked_streak_entries(
-        leaderboard_data.streaks_5k_stats
-    )
     streaks_5k_leaderboard = [
         {
             "rank": stats["longestStreakRank"],
             "days": stats["longestStreak"],
             "username": user,
         }
-        for user, stats in sorted_streaks_5k_stats
+        for user, stats in get_ranked_streak_entries(
+            leaderboard_data.streaks_5k_stats
+        )
     ]
 
-    sorted_streaks_10k_stats = get_ranked_streak_entries(
-        leaderboard_data.streaks_10k_stats
-    )
     streaks_10k_leaderboard = [
         {
             "rank": stats["longestStreakRank"],
             "days": stats["longestStreak"],
             "username": user,
         }
-        for user, stats in sorted_streaks_10k_stats
+        for user, stats in get_ranked_streak_entries(
+            leaderboard_data.streaks_10k_stats
+        )
     ]
 
     json_data = {
