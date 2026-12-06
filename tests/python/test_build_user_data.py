@@ -184,6 +184,114 @@ def test_get_last_fetch(
     assert build_user_data.get_last_fetch() == "2026-10-26T01:05:02"
 
 
+def test_get_ranked_entries_with_limit() -> None:
+    stats_by_name: dict[str, build_user_data.DailyStats] = {
+        "user1": {"steps": 10339, "rank": 1},
+        "user2": {"steps": 6215, "rank": 3},
+        "User3": {"steps": 10339, "rank": 1},
+        "user9": {"steps": 5159, "rank": 5},
+        "user12": {"steps": 0, "rank": None},
+        "user4": {"steps": 5818, "rank": 4},
+    }
+
+    assert build_user_data.get_ranked_entries(stats_by_name, 3) == [
+        ("user1", {"steps": 10339, "rank": 1}),
+        ("User3", {"steps": 10339, "rank": 1}),
+        ("user2", {"steps": 6215, "rank": 3}),
+    ]
+
+
+def test_get_ranked_entries_without_limit() -> None:
+    stats_by_name: dict[str, build_user_data.PeriodStats] = {
+        "team1": {"averageSteps": 9000.0, "rank": 1},
+        "team2": {"averageSteps": 6000.0, "rank": 2},
+    }
+
+    assert build_user_data.get_ranked_entries(stats_by_name, None) == [
+        ("team1", {"averageSteps": 9000.0, "rank": 1}),
+        ("team2", {"averageSteps": 6000.0, "rank": 2}),
+    ]
+
+
+def test_get_ranked_streak_entries() -> None:
+    stats_by_user: dict[str, build_user_data.StreaksStats] = {
+        "user1": {
+            "longestStreak": 0,
+            "longestStreakStart": None,
+            "longestStreakEnd": None,
+            "currentStreak": 0,
+            "currentStreakStart": None,
+            "currentStreakEnd": None,
+        },
+        "user3": {
+            "longestStreak": 25,
+            "longestStreakStart": dt.date(2026, 10, 12),
+            "longestStreakEnd": dt.date(2026, 11, 5),
+            "currentStreak": 0,
+            "currentStreakStart": None,
+            "currentStreakEnd": None,
+            "longestStreakRank": 1,
+        },
+        "user6": {
+            "longestStreak": 24,
+            "longestStreakStart": dt.date(2026, 10, 12),
+            "longestStreakEnd": dt.date(2026, 11, 4),
+            "currentStreak": 0,
+            "currentStreakStart": None,
+            "currentStreakEnd": None,
+            "longestStreakRank": 3,
+        },
+        "user10": {
+            "longestStreak": 25,
+            "longestStreakStart": dt.date(2026, 10, 12),
+            "longestStreakEnd": dt.date(2026, 11, 5),
+            "currentStreak": 0,
+            "currentStreakStart": None,
+            "currentStreakEnd": None,
+            "longestStreakRank": 1,
+        },
+    }
+
+    assert build_user_data.get_ranked_streak_entries(stats_by_user) == [
+        (
+            "user10",
+            {
+                "longestStreak": 25,
+                "longestStreakStart": dt.date(2026, 10, 12),
+                "longestStreakEnd": dt.date(2026, 11, 5),
+                "currentStreak": 0,
+                "currentStreakStart": None,
+                "currentStreakEnd": None,
+                "longestStreakRank": 1,
+            },
+        ),
+        (
+            "user3",
+            {
+                "longestStreak": 25,
+                "longestStreakStart": dt.date(2026, 10, 12),
+                "longestStreakEnd": dt.date(2026, 11, 5),
+                "currentStreak": 0,
+                "currentStreakStart": None,
+                "currentStreakEnd": None,
+                "longestStreakRank": 1,
+            },
+        ),
+        (
+            "user6",
+            {
+                "longestStreak": 24,
+                "longestStreakStart": dt.date(2026, 10, 12),
+                "longestStreakEnd": dt.date(2026, 11, 4),
+                "currentStreak": 0,
+                "currentStreakStart": None,
+                "currentStreakEnd": None,
+                "longestStreakRank": 3,
+            },
+        ),
+    ]
+
+
 def test_get_recent_daily_steps() -> None:
     daily_steps = {
         "11/09": 1664,
@@ -384,7 +492,7 @@ def test_write_leaderboard_json_file(
             "currentStreak": 0,
             "currentStreakStart": None,
             "currentStreakEnd": None,
-            "longestStreakRank": 8,
+            "longestStreakRank": 9,
         },
         "user2": {
             "longestStreak": 23,
@@ -393,7 +501,7 @@ def test_write_leaderboard_json_file(
             "currentStreak": 0,
             "currentStreakStart": None,
             "currentStreakEnd": None,
-            "longestStreakRank": 3,
+            "longestStreakRank": 4,
         },
         "user3": {
             "longestStreak": 25,
@@ -411,7 +519,7 @@ def test_write_leaderboard_json_file(
             "currentStreak": 0,
             "currentStreakStart": None,
             "currentStreakEnd": None,
-            "longestStreakRank": 5,
+            "longestStreakRank": 6,
         },
         "user5": {
             "longestStreak": 20,
@@ -420,7 +528,7 @@ def test_write_leaderboard_json_file(
             "currentStreak": 0,
             "currentStreakStart": None,
             "currentStreakEnd": None,
-            "longestStreakRank": 6,
+            "longestStreakRank": 7,
         },
         "user6": {
             "longestStreak": 24,
@@ -429,7 +537,7 @@ def test_write_leaderboard_json_file(
             "currentStreak": 0,
             "currentStreakStart": None,
             "currentStreakEnd": None,
-            "longestStreakRank": 2,
+            "longestStreakRank": 3,
         },
         "user7": {
             "longestStreak": 23,
@@ -438,7 +546,7 @@ def test_write_leaderboard_json_file(
             "currentStreak": 0,
             "currentStreakStart": None,
             "currentStreakEnd": None,
-            "longestStreakRank": 3,
+            "longestStreakRank": 4,
         },
         "user8": {
             "longestStreak": 18,
@@ -447,7 +555,7 @@ def test_write_leaderboard_json_file(
             "currentStreak": 0,
             "currentStreakStart": None,
             "currentStreakEnd": None,
-            "longestStreakRank": 7,
+            "longestStreakRank": 8,
         },
         "user9": {
             "longestStreak": 16,
@@ -456,7 +564,7 @@ def test_write_leaderboard_json_file(
             "currentStreak": 0,
             "currentStreakStart": None,
             "currentStreakEnd": None,
-            "longestStreakRank": 9,
+            "longestStreakRank": 10,
         },
         "user10": {
             "longestStreak": 25,
@@ -474,7 +582,7 @@ def test_write_leaderboard_json_file(
             "currentStreak": 0,
             "currentStreakStart": None,
             "currentStreakEnd": None,
-            "longestStreakRank": 10,
+            "longestStreakRank": 11,
         },
     }
     streaks_10k_stats: dict[str, build_user_data.StreaksStats] = {
@@ -572,15 +680,14 @@ def test_write_leaderboard_json_file(
     assert result["streaks5k"] == [
         {"rank": 1, "days": 25, "username": "user10"},
         {"rank": 1, "days": 25, "username": "user3"},
-        {"rank": 2, "days": 24, "username": "user6"},
-        {"rank": 3, "days": 23, "username": "user2"},
-        {"rank": 3, "days": 23, "username": "user7"},
-        {"rank": 5, "days": 22, "username": "user4"},
-        {"rank": 6, "days": 20, "username": "user5"},
-        {"rank": 7, "days": 18, "username": "user8"},
-        {"rank": 8, "days": 17, "username": "user1"},
-        {"rank": 9, "days": 16, "username": "user9"},
-        {"rank": 10, "days": 15, "username": "user11"},
+        {"rank": 3, "days": 24, "username": "user6"},
+        {"rank": 4, "days": 23, "username": "user2"},
+        {"rank": 4, "days": 23, "username": "user7"},
+        {"rank": 6, "days": 22, "username": "user4"},
+        {"rank": 7, "days": 20, "username": "user5"},
+        {"rank": 8, "days": 18, "username": "user8"},
+        {"rank": 9, "days": 17, "username": "user1"},
+        {"rank": 10, "days": 16, "username": "user9"},
     ]
 
     assert result["streaks10k"] == [
